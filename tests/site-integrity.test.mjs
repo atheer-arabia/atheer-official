@@ -73,9 +73,11 @@ test("page IDs are unique and every local href/src target exists", () => {
 
 test("homepage mobile navigation has a connected accessible control", () => {
   const html = readRepoFile("index.html");
-  assert.match(html, /id=["']mobile-menu-toggle["'][^>]*aria-expanded=["']false["']/i);
+  const toggle = html.match(/<button\\b[^>]*id=["']mobile-menu-toggle["'][^>]*>/i)?.[0] ?? "";
+  assert.ok(toggle, "mobile menu toggle must exist");
+  assert.match(toggle, /aria-expanded=["']false["']/i);
+  assert.match(toggle, /aria-controls=["']primary-navigation["']/i);
   assert.match(html, /id=["']primary-navigation["']/i);
-  assert.match(html, /aria-controls=["']primary-navigation["']/i);
 });
 
 test("sitemap contains every official page and robots.txt points to it", () => {
