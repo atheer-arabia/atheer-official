@@ -1,0 +1,26 @@
+name: Site integrity
+
+on:
+  push:
+    branches:
+      - codex/atheer-platform-development
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  site-integrity:
+    name: Static site integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run integrity tests
+        run: npm test
