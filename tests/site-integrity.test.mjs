@@ -73,7 +73,7 @@ test("page IDs are unique and every local href/src target exists", () => {
 
 test("homepage mobile navigation has a connected accessible control", () => {
   const html = readRepoFile("index.html");
-  const toggle = html.match(/<button\\b[^>]*id=["']mobile-menu-toggle["'][^>]*>/i)?.[0] ?? "";
+  const toggle = html.match(/<button\b[^>]*id=["']mobile-menu-toggle["'][^>]*>/i)?.[0] ?? "";
   assert.ok(toggle, "mobile menu toggle must exist");
   assert.match(toggle, /aria-expanded=["']false["']/i);
   assert.match(toggle, /aria-controls=["']primary-navigation["']/i);
